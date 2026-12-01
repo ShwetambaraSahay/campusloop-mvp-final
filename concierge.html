@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CampusLoop Digest</title>
+<meta name="description" content="Get IMT Ghaziabad's events, NEEDZ updates and merch drops that matter to you, sorted into one WhatsApp message a day. Unofficial, run by students.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#E8EEF0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CampusLoop">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* Page-specific layout for the concierge sign-up. Tokens come from styles.css. */
+.c-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:var(--s7);align-items:center;padding:var(--s8) 0 var(--s6)}
+.c-hero h1{font-size:clamp(2.5rem,6.5vw,4.75rem)}
+.digest-sample{background:var(--c-paper);border:2px solid var(--c-ink);border-left:10px solid var(--c-needz);border-radius:var(--r-slip);padding:var(--s5);box-shadow:6px 6px 0 var(--c-ink);transform:rotate(-1deg);font-size:var(--t-sm);line-height:1.5}
+.digest-sample .from{font-family:var(--f-mono);font-size:11px;color:var(--c-ink-2);display:flex;justify-content:space-between;gap:var(--s2);margin-bottom:var(--s3)}
+.digest-sample p+p{margin-top:var(--s2)}
+.digest-sample b{font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
+.step{background:var(--c-paper);border:1.5px solid var(--c-ink);border-radius:var(--r-slip);padding:var(--s5);display:grid;gap:var(--s2);align-content:start}
+.step b{font-family:var(--f-display);font-weight:800;font-size:var(--t-xl);line-height:1.1}
+.step p{font-size:var(--t-sm);color:var(--c-ink-2)}
+.form-card{display:grid;gap:var(--s2);max-width:640px;background:var(--c-paper);border:2px solid var(--c-ink);border-radius:var(--r-panel);padding:var(--s6);box-shadow:6px 6px 0 var(--c-ink)}
+.form-card .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s4)}
+.form-card .row2>div{display:grid;gap:var(--s2);min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s1)}
+.chips label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:2px solid var(--c-ink);border-radius:999px;background:#fff;font-weight:600;font-size:var(--t-sm);cursor:pointer;transition:background var(--dur) var(--ease)}
+.chips input{accent-color:var(--c-action);width:18px;height:18px}
+.chips label:has(input:checked){background:var(--c-needz)}
+.chips label:focus-within{outline:2px solid var(--c-action);outline-offset:2px}
+.consent{display:flex;gap:var(--s3);align-items:flex-start;margin-top:var(--s3);font-size:var(--t-sm)}
+.consent input{width:20px;height:20px;margin-top:2px;accent-color:var(--c-action);flex-shrink:0}
+.form-card .btn{justify-self:start;margin-top:var(--s3)}
+@media (max-width:980px){ .c-hero{grid-template-columns:minmax(0,1fr)} .steps{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:640px){ .form-card{padding:var(--s5)} .form-card .row2{grid-template-columns:minmax(0,1fr)} .digest-sample{transform:none} }
+</style>
+</head>
+<body>
+
+<header class="top wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="imt" href="index.html" aria-label="IMT Ghaziabad">
+      <img src="assets/imt-logo.png" alt="IMT Ghaziabad logo" onerror="this.classList.add('missing')">
+      <span class="imt-fallback" aria-hidden="true">IMT</span>
+    </a>
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="5" width="22" height="16" rx="3" fill="none" stroke="var(--c-ink)" stroke-width="2.5"/><path d="M2.5 6.5 13 14l10.5-7.5" fill="none" stroke="var(--c-action)" stroke-width="2.5" stroke-linejoin="round"/></svg>
+      <span>CampusLoop</span>
+    </a>
+    <ul>
+      <li><a href="index.html#feed">Feed</a></li>
+      <li><a href="index.html#events">Passion</a></li>
+      <li><a href="index.html#needz">NEEDZ</a></li>
+      <li><a href="index.html#merch">Merch</a></li>
+    </ul>
+    <a class="btn" href="#signup">Get<span class="xs-hide"> the digest</span></a>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap c-hero">
+    <div>
+      <span class="tape">The CampusLoop Digest</span>
+      <h1 style="margin-top:var(--s4)">One WhatsApp a day. Only what you care about.</h1>
+      <p class="lede">Pick what matters to you: Passion culturals, NEEDZ restocks, merch drops, your clubs. Every evening the Loop sorts the day's updates into one short message, written for you.</p>
+      <div class="hero-ctas" style="margin-top:var(--s5)"><a class="btn" href="#signup">Get my digest</a><a class="btn plain" href="index.html">Back to the app</a></div>
+    </div>
+    <div class="digest-sample" aria-label="Example digest">
+      <div class="from"><span>CampusLoop Digest</span><span>9:05 PM</span></div>
+      <p>Hi Ananya 👋 here's your Loop for Tuesday:</p>
+      <p><b>Passion 2026:</b> Kinesis registrations close tomorrow (2 Dec). You dance solo or duet, and it's free on Unstop.</p>
+      <p><b>NEEDZ:</b> open 9:15 to 11:15 PM tonight, E Block opposite I Block.</p>
+      <p><b>Merch:</b> SAWC's Sakura Bloom hoodie (₹999) is a limited edition. Orders on the form.</p>
+      <p>Reply with any question. Reply STOP to unsubscribe.</p>
+      <p class="sample-note" style="margin-top:var(--s3)">example digest</p>
+    </div>
+  </div>
+
+  <section class="wrap" style="padding-top:var(--s7)">
+    <div class="head"><h2>How it works</h2></div>
+    <div class="steps">
+      <div class="step"><span class="tape" style="justify-self:start">You</span><b>Pick your interests</b><p>Fill the slip below once. It takes 30 seconds.</p></div>
+      <div class="step"><span class="tape" style="justify-self:start">The Loop</span><b>We read the 40 groups</b><p>Club posts, Passion updates, NEEDZ stock and merch drops, sorted by what you picked.</p></div>
+      <div class="step"><span class="tape" style="justify-self:start">Every evening</span><b>One message lands</b><p>Short, personal, on WhatsApp. Reply to ask anything, or STOP to leave.</p></div>
+    </div>
+  </section>
+
+  <section id="signup" class="wrap">
+    <div class="head">
+      <h2>Get your digest</h2>
+      <p class="lede">We're starting with a small first batch of students, so sign up early.</p>
+    </div>
+    <form class="form-card" id="digest" novalidate>
+      <div class="row2">
+        <div><label class="lbl" for="d-name">First name</label><input id="d-name" type="text" autocomplete="given-name" maxlength="40" placeholder="Ananya"></div>
+        <div><label class="lbl" for="d-phone">WhatsApp number</label><input id="d-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="98xxxxxxxx"></div>
+      </div>
+      <div class="row2">
+        <div><label class="lbl" for="d-batch">Batch</label><select id="d-batch"><option>2027</option><option>2028</option><option>Other</option></select></div>
+        <div><label class="lbl" for="d-res">You live</label><select id="d-res"><option>In a hostel</option><option>Off campus</option></select></div>
+      </div>
+      <span class="lbl" style="font-family:var(--f-mono);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c-ink-2);margin-top:var(--s3)">Put these in my digest</span>
+      <div class="chips" role="group" aria-label="Digest interests">
+        <label><input type="checkbox" name="interest" value="Passion culturals" checked> Passion culturals</label>
+        <label><input type="checkbox" name="interest" value="Management competitions"> Management competitions</label>
+        <label><input type="checkbox" name="interest" value="NEEDZ restocks" checked> NEEDZ restocks</label>
+        <label><input type="checkbox" name="interest" value="Merch drops"> Merch drops</label>
+        <label><input type="checkbox" name="interest" value="Club news"> Club news</label>
+        <label><input type="checkbox" name="interest" value="Sports"> Sports</label>
+      </div>
+      <label class="lbl" for="d-freq">How often</label>
+      <select id="d-freq"><option>Every evening</option><option>Only when something urgent comes up</option><option>Weekly roundup on Sunday</option></select>
+      <label class="consent"><input type="checkbox" id="d-consent"> <span>I agree to get CampusLoop messages on WhatsApp at this number. I can reply STOP anytime to leave.</span></label>
+      <button class="btn" type="submit">Send me the digest</button>
+      <p class="msg" aria-live="polite"></p>
+      <p class="fine">Your name, number and choices go only to the CampusLoop team, to send your digest. They're never shown publicly, shared or sold. Reply DELETE and we remove you.</p>
+    </form>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="disclaimer" role="note">
+    <span class="stamp" aria-hidden="true">Unofficial</span>
+    <p><b>CampusLoop is an unofficial app, made and run by students.</b> It is not an official app of IMT Ghaziabad and is not endorsed by the institute. Digests are put together by the CampusLoop team from public club and committee posts.</p>
+  </div>
+  <div class="foot">
+    <span>Made by students, for students at IMT Ghaziabad.</span>
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="index.html#events">Passion</a><a href="index.html#needz">NEEDZ</a><a href="index.html#merch">Merch</a></nav>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="loop.js"></script>
+<script>
+if('serviceWorker' in navigator){ addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{})); }
+</script>
+</body>
+</html>

@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CampusLoop</title>
+<meta name="description" content="CampusLoop sorts IMT Ghaziabad's club and committee updates, events, NEEDZ stock and campus merch into one feed. Unofficial, made and run by students.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#E8EEF0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CampusLoop">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="imt" href="#top" aria-label="IMT Ghaziabad">
+      <img src="assets/imt-logo.png" alt="IMT Ghaziabad logo" onerror="this.classList.add('missing')">
+      <span class="imt-fallback" aria-hidden="true">IMT</span>
+    </a>
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="5" width="22" height="16" rx="3" fill="none" stroke="var(--c-ink)" stroke-width="2.5"/><path d="M2.5 6.5 13 14l10.5-7.5" fill="none" stroke="var(--c-action)" stroke-width="2.5" stroke-linejoin="round"/></svg>
+      <span>CampusLoop</span>
+    </a>
+    <ul>
+      <li><a href="#feed">Feed</a></li>
+      <li><a href="#events">Passion</a></li>
+      <li><a href="#needz">NEEDZ</a></li>
+      <li><a href="#merch">Merch</a></li>
+      <li><a href="#clubs">Clubs</a></li>
+      <li><a href="concierge.html">Digest</a></li>
+    </ul>
+    <a class="btn" href="concierge.html">Get<span class="xs-hide"> the digest</span></a>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- HERO: the one motion -->
+  <div class="wrap hero">
+    <div>
+      <h1><span class="strike">40</span> group chats.<br>One loop.</h1>
+      <p class="lede">Every club, committee and council at IMT Ghaziabad posts in its own WhatsApp group. CampusLoop reads the pile and sorts it: events, merch drops, NEEDZ restocks and club news, each in its own pigeonhole.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="concierge.html">Get the daily digest</a>
+        <a class="btn plain" href="#feed">Peek inside</a>
+      </div>
+      <p class="scrawl">
+        <svg viewBox="0 0 56 34" aria-hidden="true"><path d="M3 8c14-6 32-4 44 10" fill="none" stroke="var(--c-ink-2)" stroke-width="2.2" stroke-linecap="round"/><path d="M40 20l8-1-2-8" fill="none" stroke="var(--c-ink-2)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        watch the mess sort itself
+      </p>
+    </div>
+
+    <div class="rack-wrap">
+      <div class="pile" id="pile" aria-hidden="true"></div>
+      <div class="rack" id="rack" aria-label="Sample updates sorted by category">
+        <div class="hole" data-k="events"><span class="tape">Events</span></div>
+        <div class="hole" data-k="merch"><span class="tape">Merch</span></div>
+        <div class="hole" data-k="needz"><span class="tape">NEEDZ</span></div>
+        <div class="hole" data-k="clubs"><span class="tape">Clubs</span></div>
+      </div>
+      <span class="stamp" id="sorted" aria-hidden="true">Sorted</span>
+      <span class="sample-note">from real club posts</span>
+    </div>
+  </div>
+
+  <!-- FEED -->
+  <section id="feed" class="wrap">
+    <div class="head">
+      <h2>The home feed</h2>
+      <p class="lede">New events, merch drops and NEEDZ stock changes, posted by the people running them. Sort by pigeonhole, or read it all.</p>
+    </div>
+    <div class="feed">
+      <div class="sorter" role="group" aria-label="Filter the feed">
+        <button aria-pressed="true" data-f="all"><span>Everything</span><i></i></button>
+        <button aria-pressed="false" data-f="events" class="t-events"><span>Events</span><i></i></button>
+        <button aria-pressed="false" data-f="merch" class="t-merch"><span>Merch drops</span><i></i></button>
+        <button aria-pressed="false" data-f="needz" class="t-needz"><span>NEEDZ stock</span><i></i></button>
+        <button aria-pressed="false" data-f="clubs" class="t-clubs"><span>Club news</span><i></i></button>
+      </div>
+      <div class="ledger" id="ledger">
+        <article class="entry t-events" data-k="events"><div><small>Passion 2026</small><h3>Passion 2026: Threads of Transformation</h3><p>4 to 6 December on campus, ₹3 lakh in cash prizes, 21 events. <a href="https://unstop.com/college-fests/passion-2026-institute-of-management-technology-imt-ghaziabad-549077" target="_blank" rel="noopener">See it on Unstop</a></p></div><time>Unstop</time></article>
+        <article class="entry t-needz" data-k="needz"><div><small>NEEDZ, by Make A Difference Foundation</small><h3>NEEDZ is open</h3><p>9:15 to 11:15 PM at E Block, ground floor, opposite I Block. <a href="https://www.instagram.com/p/DeE6HG2AMiu/" target="_blank" rel="noopener">See the post</a></p></div><time>since 5 Oct</time></article>
+        <article class="entry t-merch" data-k="merch"><div><small>SAWC, official merchandise</small><h3>Official Winter Batch Apparel 2026 is taking orders</h3><p>Azure Tide, Graphite Noir, Sakura Bloom and Scarlet Heritage, from ₹849. <a href="https://docs.google.com/forms/d/e/1FAIpQLScNAu0sH_qd2imx-ZXmEc6Q30o0mjWdse6buFQYXmoR5EeBwA/viewform" target="_blank" rel="noopener">Open the form</a> (needs a Google sign-in)</p></div><time>Google Form</time></article>
+        <article class="entry t-events" data-k="events"><div><small>Passion 2026</small><h3>Cultural registrations close 2 December</h3><p>Morphé (₹30,000) stays open till 3 December. Nritya Arena, Kahani, Kinesis, Nazm, Masque and more on Unstop.</p></div><time>Unstop</time></article>
+        <article class="entry t-clubs" data-k="clubs"><div><small>Make A Difference Foundation</small><h3>MADF runs NEEDZ</h3><p>The club behind the campus daily-needs shop. Follow them for opening news.</p></div><time>@imtg.madf</time></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENTS: Passion 2026 -->
+  <section id="events" class="wrap">
+    <figure class="fest-banner"><img src="assets/passion-fest.png" alt="Passion 26, Threads of Transformation. 3 lakhs worth cash prize. 4th, 5th, 6th December, 2026." width="1920" height="557"></figure>
+    <div class="head" style="margin-top:var(--s6)">
+      <h2>Passion 2026: Threads of Transformation</h2>
+      <p class="lede">IMT Ghaziabad's flagship management and cultural fest, run by each batch for over twenty-five years. Competitions, a business conclave, culturals and three star nights.</p>
+    </div>
+    <div class="fest-facts">
+      <div><b>4 to 6 Dec</b><span>on campus, 2026</span></div>
+      <div><b>₹3 lakh</b><span>in cash prizes</span></div>
+      <div><b>21 events</b><span>9 cultural, 12 management</span></div>
+      <div><b>Free</b><span>no entry fee on Unstop</span></div>
+    </div>
+
+    <div class="ptabs" role="tablist" aria-label="Passion events">
+      <button role="tab" aria-selected="true" data-p="cult">Cultural events <small>open now</small></button>
+      <button role="tab" aria-selected="false" data-p="mgmt">Management competitions <small>registration closed</small></button>
+    </div>
+
+    <div class="pgrid" id="p-cult">
+      <article class="pcard">
+        <img class="banner" src="assets/passion-morphe.webp" alt="Morphé banner" loading="lazy" width="700" height="400">
+        <div class="pbody">
+          <span class="kind">Every step tells a story</span>
+          <h4>Morphé</h4>
+          <p>The fashion show: teams take the ramp with anything from streetwear to couture, on the fest theme.</p>
+          <dl class="facts">
+            <div><dt>Date</dt><dd>6 Dec</dd></div>
+            <div><dt>Team</dt><dd>7 to 20</dd></div>
+            <div><dt>Prize pool</dt><dd>₹30,000</dd></div>
+            <div><dt>Register by</dt><dd>3 Dec, 11:59 PM</dd></div>
+          </dl>
+        </div>
+        <div class="pstub"><div class="tear"><a class="btn" data-reg href="https://unstop.com/events/morphe-every-step-tells-a-story-passion-2026-imt-ghaziabad-1823908" target="_blank" rel="noopener">Register</a><span class="note">free entry, opens Unstop</span></div><div class="done"><span class="stamp">Torn</span><button data-undo>Put it back</button></div></div>
+      </article>
+      <article class="pcard">
+        <img class="banner" src="assets/passion-nritya.webp" alt="Nritya Arena banner" loading="lazy" width="700" height="400">
+        <div class="pbody">
+          <span class="kind">Group dance</span>
+          <h4>Nritya Arena</h4>
+          <p>Intercollegiate group dance in any style, classical to hip-hop to freestyle.</p>
+          <dl class="facts">
+            <div><dt>Date</dt><dd>4 Dec</dd></div>
+            <div><dt>Team</dt><dd>5 to 25</dd></div>
+            <div><dt>Prize pool</dt><dd>₹25,000</dd></div>
+            <div><dt>Register by</dt><dd>2 Dec</dd></div>
+          </dl>
+        </div>
+        <div class="pstub"><div class="tear"><a class="btn" data-reg href="https://unstop.com/events/nritya-arena-group-dance-competition-imt-ghaziabad-1828392" target="_blank" rel="noopener">Register</a><span class="note">free entry, opens Unstop</span></div><div class="done"><span class="stamp">Torn</span><button data-undo>Put it back</button></div></div>
+      </article>
+      <article class="pcard">
+        <img class="banner" src="assets/passion-kahani.jpg" alt="Kahani banner" loading="lazy" width="700" height="400">
+        <div class="pbody">
+          <span class="kind">Group drama</span>
+          <h4>Kahani</h4>
+          <p>An ensemble stage play built around the theme Threads of Transformation.</p>
+          <dl class="facts">
+            <div><dt>Date</dt><dd>6 Dec</dd></div>
+            <div><dt>Team</dt><dd>5 to 10</dd></div>
+            <div><dt>Prize pool</dt><dd>₹20,000</dd></div>
+            <div><dt>Register by</dt><dd>2 Dec</dd></div>
+          </dl>
+        </div>
+        <div class="pstub"><div class="tear"><a class="btn" data-reg href="https://unstop.com/events/kahani-group-drama-competition-passion-2026-imt-ghaziabad-1823906" target="_blank" rel="noopener">Register</a><span class="note">free entry, opens Unstop</span></div><div class="done"><span class="stamp">Torn</span><button data-undo>Put it back</button></div></div>
+      </article>
+      <article class="pcard">
+        <img class="banner" src="assets/passion-kinesis.jpg" alt="Kinesis banner" loading="lazy" width="700" height="400">
+        <div class="pbody">
+          <span class="kind">Solo or duet dance</span>
+          <h4>Kinesis</h4>
+          <p>Take the floor alone or with a partner, in any dance style.</p>
+          <dl class="facts">
+            <div><dt>Date</dt><dd>4 Dec</dd></div>
+            <div><dt>Team</dt><dd>1 or 2</dd></div>
+            <div><dt>Prize pool</dt><dd>₹15,000</dd></div>
+            <div><dt>Register by</dt><dd>2 Dec</dd></div>
+          </dl>
+        </div>
+        <div class="pstub"><div class="tear"><a class="btn" data-reg href="https://unstop.com/events/kinesis-the-soloduet-dance-competition-passion-2026-imt-ghaziabad-1823909" target="_blank" rel="noopener">Register</a><span class="note">free entry, opens Unstop</span></div><div class="done"><span class="stamp">Torn</span><button data-undo>Put it back</button></div></div>
+      </article>
+      <article class="pcard">
+        <img class="banner" src="assets/passion-nazm.webp" alt="Nazm banner" loading="lazy" width="700" height="400">
+        <div class="pbody">
+          <span class="kind">Solo or duet singing</span>
+          <h4>Nazm</h4>
+          <p>A singing competition for soloists and duets on the Passion stage.</p>
+          <dl class="facts">
+            <div><dt>Date</dt><dd>5 Dec</dd></div>
+            <div><dt>Team</dt><dd>1 or 2</dd></div>
+            <div><dt>Prize pool</dt><dd>₹12,000</dd></div>
+            <div><dt>Register by</dt><dd>2 Dec</dd></div>
+          </dl>
+        </div>
+        <div class="pstub"><div class="tear"><a class="btn" data-reg href="https://unstop.com/events/nazm-the-soloduet-singing-competition-passion-2026-imt-ghaziabad-1823912" target="_blank" rel="noopener">Register</a><span class="note">free entry, opens Unstop</span></div><div class="done"><span class="stamp">Torn</span><button data-undo>Put it back</button></div></div>
+      </article>
+      <article class="pcard">
+        <img class="banner" src="assets/passion-masque.webp" alt="Masque banner" loading="lazy" width="700" height="400">
+        <div class="pbody">
+          <span class="kind">Solo acting</span>
+          <h4>Masque</h4>
+          <p>One performer, one stage: a solo act about a character at a turning point.</p>
+          <dl class="facts">
+            <div><dt>Date</dt><dd>6 Dec</dd></div>
+            <div><dt>Team</dt><dd>Solo</dd></div>
+            <div><dt>Prize pool</dt><dd>₹12,000</dd></div>
+            <div><dt>Register by</dt><dd>2 Dec</dd></div>
+          </dl>
+        </div>
+        <div class="pstub"><div class="tear"><a class="btn" data-reg href="https://unstop.com/events/masque-solo-acting-competition-passion-2026-imt-ghaziabad-1823902" target="_blank" rel="noopener">Register</a><span class="note">free entry, opens Unstop</span></div><div class="done"><span class="stamp">Torn</span><button data-undo>Put it back</button></div></div>
+      </article>
+      <article class="pcard">
+        <img class="banner" src="assets/passion-bands.webp" alt="Battle of Bands banner" loading="lazy" width="700" height="400">
+        <div class="pbody">
+          <span class="kind">Group music</span>
+          <h4>Battle of Bands</h4>
+          <p>Bring your band for live sets on the main stage.</p>
+          <dl class="facts">
+            <div><dt>Date</dt><dd>5 Dec</dd></div>
+            <div><dt>Team</dt><dd>3 to 8</dd></div>
+            <div><dt>Prize pool</dt><dd>Not listed</dd></div>
+            <div><dt>Register by</dt><dd>2 Dec</dd></div>
+          </dl>
+        </div>
+        <div class="pstub"><div class="tear"><a class="btn" data-reg href="https://unstop.com/events/battle-of-bands-passion26-group-music-competition-imt-ghaziabad-1827604" target="_blank" rel="noopener">Register</a><span class="note">free entry, opens Unstop</span></div><div class="done"><span class="stamp">Torn</span><button data-undo>Put it back</button></div></div>
+      </article>
+      <article class="pcard">
+        <img class="banner" src="assets/passion-tote.webp" alt="Tote-ally Yours banner" loading="lazy" width="700" height="400">
+        <div class="pbody">
+          <span class="kind">Fine arts</span>
+          <h4>Tote-ally Yours</h4>
+          <p>Turn a plain tote bag into a piece of art: illustrations, patterns, anything.</p>
+          <dl class="facts">
+            <div><dt>Date</dt><dd>4 Dec</dd></div>
+            <div><dt>Team</dt><dd>Solo</dd></div>
+            <div><dt>Prize pool</dt><dd>₹6,000</dd></div>
+            <div><dt>Register by</dt><dd>2 Dec</dd></div>
+          </dl>
+        </div>
+        <div class="pstub"><div class="tear"><a class="btn" data-reg href="https://unstop.com/events/tote-ally-yours-passion-2026-imt-ghaziabad-1824866" target="_blank" rel="noopener">Register</a><span class="note">free entry, opens Unstop</span></div><div class="done"><span class="stamp">Torn</span><button data-undo>Put it back</button></div></div>
+      </article>
+      <article class="pcard">
+        <img class="banner" src="assets/passion-overthinking.webp" alt="Overthinking in Color banner" loading="lazy" width="700" height="400">
+        <div class="pbody">
+          <span class="kind">Art competition</span>
+          <h4>Overthinking in Color</h4>
+          <p>Paint yourself as the character you have always imagined.</p>
+          <dl class="facts">
+            <div><dt>Date</dt><dd>5 Dec</dd></div>
+            <div><dt>Team</dt><dd>Solo</dd></div>
+            <div><dt>Prize pool</dt><dd>₹6,000</dd></div>
+            <div><dt>Register by</dt><dd>2 Dec</dd></div>
+          </dl>
+        </div>
+        <div class="pstub"><div class="tear"><a class="btn" data-reg href="https://unstop.com/events/overthinking-in-colors-art-competition-passion-2026-imt-ghaziabad-1824873" target="_blank" rel="noopener">Register</a><span class="note">free entry, opens Unstop</span></div><div class="done"><span class="stamp">Torn</span><button data-undo>Put it back</button></div></div>
+      </article>
+    </div>
+
+    <div id="p-mgmt" hidden>
+      <p class="mnote">Online rounds for teams. Registration closed on 29 November; rounds run until 6 December. Each one pays ₹12,000 to the winner, ₹8,000 to the first runner-up and ₹5,000 to the second runner-up.</p>
+      <div class="mgrid">
+      <a class="mcard" href="https://unstop.com/competitions/finnacle-read-past-the-hype-passion-2026-imt-ghaziabad-1807650" target="_blank" rel="noopener">
+        <img src="assets/passion-finnacle.webp" alt="Finnacle banner" loading="lazy" width="700" height="400">
+        <span class="kind">Finance</span>
+        <h4>Finnacle</h4>
+        <p>Follow a company through its IPO, from last private round to first results.</p>
+        <span class="mfoot"><span>Team 1 to 4</span><span>₹12K / 8K / 5K</span></span>
+      </a>
+      <a class="mcard" href="https://unstop.com/competitions/markwars-passion-2026-imt-ghaziabad-1806229" target="_blank" rel="noopener">
+        <img src="assets/passion-markwars.webp" alt="MarkWars banner" loading="lazy" width="700" height="400">
+        <span class="kind">Marketing</span>
+        <h4>MarkWars</h4>
+        <p>Fix a brand whose old story has stopped working.</p>
+        <span class="mfoot"><span>Team 1 to 4</span><span>₹12K / 8K / 5K</span></span>
+      </a>
+      <a class="mcard" href="https://unstop.com/competitions/operationale-passion-2026-imt-ghaziabad-1807077" target="_blank" rel="noopener">
+        <img src="assets/passion-operationale.webp" alt="Operationale banner" loading="lazy" width="700" height="400">
+        <span class="kind">Operations</span>
+        <h4>Operationale</h4>
+        <p>Untangle a supply chain in the week it was not built for.</p>
+        <span class="mfoot"><span>Team 1 to 3</span><span>₹12K / 8K / 5K</span></span>
+      </a>
+      <a class="mcard" href="https://unstop.com/competitions/prevent-strategy-meets-foresight-passion-2026-imt-ghaziabad-1807448" target="_blank" rel="noopener">
+        <img src="assets/passion-prevent.webp" alt="PRevent banner" loading="lazy" width="700" height="400">
+        <span class="kind">Public relations</span>
+        <h4>PRevent</h4>
+        <p>Handle a brand crisis and rebuild trust.</p>
+        <span class="mfoot"><span>Team 2 to 4</span><span>₹12K / 8K / 5K</span></span>
+      </a>
+      <a class="mcard" href="https://unstop.com/competitions/wealthwise-passion-2026-imt-ghaziabad-1807195" target="_blank" rel="noopener">
+        <img src="assets/passion-wealthwise.webp" alt="WealthWise banner" loading="lazy" width="700" height="400">
+        <span class="kind">Wealth management</span>
+        <h4>WealthWise</h4>
+        <p>Advise a client whose plans and money do not match.</p>
+        <span class="mfoot"><span>Team 1 to 4</span><span>₹12K / 8K / 5K</span></span>
+      </a>
+      <a class="mcard" href="https://unstop.com/competitions/vantage-transforming-vision-into-enterprise-passion-2026-imt-ghaziabad-1807267" target="_blank" rel="noopener">
+        <img src="assets/passion-vantage.webp" alt="Vantage banner" loading="lazy" width="700" height="400">
+        <span class="kind">Entrepreneurship</span>
+        <h4>Vantage</h4>
+        <p>Spot a venture’s problems early and choose with limited money and time.</p>
+        <span class="mfoot"><span>Team 1 to 4</span><span>₹12K / 8K / 5K</span></span>
+      </a>
+      <a class="mcard" href="https://unstop.com/competitions/recast-rewriting-brand-narratives-passion-2026-imt-ghaziabad-1807334" target="_blank" rel="noopener">
+        <img src="assets/passion-recast.webp" alt="Recast banner" loading="lazy" width="700" height="400">
+        <span class="kind">Brand strategy</span>
+        <h4>Recast</h4>
+        <p>Bring a fading product back by giving people a reason to care.</p>
+        <span class="mfoot"><span>Team 1 to 4</span><span>₹12K / 8K / 5K</span></span>
+      </a>
+      <a class="mcard" href="https://unstop.com/competitions/social-blueprint-transforming-lives-through-enterprise-passion-2026-imt-ghaziabad-1807377" target="_blank" rel="noopener">
+        <img src="assets/passion-social.webp" alt="Social Blueprint banner" loading="lazy" width="700" height="400">
+        <span class="kind">CSR</span>
+        <h4>Social Blueprint</h4>
+        <p>Design social support that keeps paying for itself.</p>
+        <span class="mfoot"><span>Team 1 to 4</span><span>₹12K / 8K / 5K</span></span>
+      </a>
+      <a class="mcard" href="https://unstop.com/competitions/blame-game-find-what-binds-failure-passion-2026-imt-ghaziabad-1807485" target="_blank" rel="noopener">
+        <img src="assets/passion-blame.webp" alt="Blame Game banner" loading="lazy" width="700" height="400">
+        <span class="kind">Strategy forensics</span>
+        <h4>Blame Game</h4>
+        <p>Read the evidence a failed company left behind.</p>
+        <span class="mfoot"><span>Team 1 to 4</span><span>₹12K / 8K / 5K</span></span>
+      </a>
+      <a class="mcard" href="https://unstop.com/competitions/succession-inherit-the-past-engineer-the-future-passion-2026-imt-ghaziabad-1807525" target="_blank" rel="noopener">
+        <img src="assets/passion-succession.webp" alt="Succession banner" loading="lazy" width="700" height="400">
+        <span class="kind">Human resources</span>
+        <h4>Succession</h4>
+        <p>Solve a people problem that threatens a company’s future.</p>
+        <span class="mfoot"><span>Team 1 to 4</span><span>₹12K / 8K / 5K</span></span>
+      </a>
+      <a class="mcard" href="https://unstop.com/competitions/data-doyen-finding-meaning-in-every-metric-passion-2026-imt-ghaziabad-1807601" target="_blank" rel="noopener">
+        <img src="assets/passion-datadoyen.webp" alt="Data Doyen banner" loading="lazy" width="700" height="400">
+        <span class="kind">Analytics</span>
+        <h4>Data Doyen</h4>
+        <p>Clean a messy dataset and defend every decision.</p>
+        <span class="mfoot"><span>Team 1 to 4</span><span>₹12K / 8K / 5K</span></span>
+      </a>
+      <a class="mcard" href="https://unstop.com/competitions/manager-of-the-year-passion-2026-imt-ghaziabad-1808169" target="_blank" rel="noopener">
+        <img src="assets/passion-moty.webp" alt="Manager of the Year banner" loading="lazy" width="700" height="400">
+        <span class="kind">General management</span>
+        <h4>Manager of the Year</h4>
+        <p>A solo contest for the all-round manager. On campus.</p>
+        <span class="mfoot"><span>Team Solo</span><span>₹12K / 8K / 5K</span></span>
+      </a>
+      </div>
+    </div>
+
+    <div class="more">
+      <p><b>Everything else:</b> rules, judging criteria and coordinator contacts are on each event's Unstop page.</p>
+      <a class="btn plain" href="https://unstop.com/college-fests/passion-2026-institute-of-management-technology-imt-ghaziabad-549077" target="_blank" rel="noopener">Passion on Unstop</a>
+    </div>
+    <p class="sample-note" style="margin-top:var(--s4)">Details and banners from Unstop, read 1 Dec 2026.</p>
+  </section>
+
+  <!-- NEEDZ: clipboard -->
+  <section id="needz" class="wrap">
+    <div class="needz">
+      <div>
+        <span class="tape">By Make A Difference Foundation</span>
+        <h2 style="margin-top:var(--s3)">Check NEEDZ before the walk down.</h2>
+        <p class="lede">The campus daily-needs shop run by MADF, open since 5 October. In CampusLoop its stock sheet tells you what's on the shelf before you put your slippers on. <a class="needz-link" href="https://www.instagram.com/p/DeE6HG2AMiu/" target="_blank" rel="noopener">See the opening post</a></p>
+        <div class="sign"><b>OPEN</b><span>9:15 to 11:15 PM</span></div>
+        <p class="sticky">E Block, ground floor, opposite I Block.</p>
+      </div>
+      <div class="clip">
+        <div class="clip-head"><h3>Tonight's stock sheet</h3><span class="sample-note" id="needz-stamp">sample stock, shows how the live sheet will look</span></div>
+        <div role="table" aria-label="NEEDZ stock" id="needz-table">
+          <div class="row" role="row"><span class="nm" role="cell">Instant noodles<small>Snacks</small></span><span class="bar" role="cell"><i style="width:85%;background:var(--c-ok)"></i></span><span class="st ok" role="cell">In stock</span></div>
+          <div class="row" role="row"><span class="nm" role="cell">Cold drinks<small>Beverages</small></span><span class="bar" role="cell"><i style="width:62%;background:var(--c-ok)"></i></span><span class="st ok" role="cell">In stock</span></div>
+          <div class="row" role="row"><span class="nm" role="cell">Chocolates<small>Snacks</small></span><span class="bar" role="cell"><i style="width:26%;background:var(--c-low)"></i></span><span class="st low" role="cell">Running low</span></div>
+          <div class="row" role="row"><span class="nm" role="cell">Detergent<small>Hostel basics</small></span><span class="bar" role="cell"><i style="width:14%;background:var(--c-low)"></i></span><span class="st low" role="cell">Running low</span></div>
+          <div class="row" role="row"><span class="nm" role="cell">Toothpaste<small>Toiletries</small></span><span class="bar" role="cell"><i style="width:70%;background:var(--c-ok)"></i></span><span class="st ok" role="cell">In stock</span></div>
+          <div class="row" role="row"><span class="nm" role="cell">Notebooks<small>Stationery</small></span><span class="bar" role="cell"><i style="width:0"></i></span><span class="st out" role="cell">Out</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MERCH: clothesline -->
+  <section id="merch" class="wrap">
+    <div class="head">
+      <h2>Fresh off the line</h2>
+      <p class="lede">The Student Affairs and Welfare Council's Official Winter Batch Apparel 2026 is taking orders: six pieces from ₹849, sizes XS to XXXL, with your batch year (2027 or 2028) on the back. Sports Committee kit will hang here when it drops.</p>
+      <p style="margin-top:var(--s5)"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScNAu0sH_qd2imx-ZXmEc6Q30o0mjWdse6buFQYXmoR5EeBwA/viewform" target="_blank" rel="noopener">Order official merch</a> <span class="sample-note" style="margin-left:var(--s3)">opens the Google Form, needs your institute Google sign-in</span></p>
+    </div>
+
+    <div class="line-label"><h3>Hoodies</h3><span>Official Winter Batch Apparel 2026, by SAWC</span></div>
+    <div class="line three">
+      <div class="garment"><span class="peg"></span>
+        <img class="photo" src="assets/merch-azure-hoodie.png" alt="Azure Tide Hoodie, front and back" loading="lazy" width="740" height="347">
+        <span class="stamp">New</span><div class="tag"><h4>Azure Tide Hoodie</h4><div class="price">₹849</div><div class="sizes"><span>XS</span><span>S</span><span>M</span><span>L</span><span>XL</span><span>XXL</span><span>XXXL</span></div></div>
+      </div>
+      <div class="garment"><span class="peg"></span>
+        <img class="photo" src="assets/merch-graphite-hoodie.png" alt="Graphite Noir Hoodie, front and back" loading="lazy" width="740" height="347">
+        <div class="tag"><h4>Graphite Noir Hoodie</h4><div class="price">₹849</div><div class="sizes"><span>XS</span><span>S</span><span>M</span><span>L</span><span>XL</span><span>XXL</span><span>XXXL</span></div></div>
+      </div>
+      <div class="garment"><span class="peg"></span>
+        <img class="photo" src="assets/merch-sakura-hoodie.png" alt="Sakura Bloom Limited Edition Hoodie, front and back" loading="lazy" width="740" height="347">
+        <span class="stamp">Limited</span><div class="tag"><h4>Sakura Bloom Limited Edition Hoodie</h4><div class="price">₹999</div><div class="sizes"><span>XS</span><span>S</span><span>M</span><span>L</span><span>XL</span><span>XXL</span><span>XXXL</span></div></div>
+      </div>
+    </div>
+
+    <div class="line-label" style="margin-top:var(--s8)"><h3>Zippers and varsity</h3><span>Same order form</span></div>
+    <div class="line three">
+      <div class="garment"><span class="peg"></span>
+        <img class="photo" src="assets/merch-azure-zipper.png" alt="Azure Tide Zipper, front and back" loading="lazy" width="740" height="347">
+        <div class="tag"><h4>Azure Tide Zipper</h4><div class="price">₹899</div><div class="sizes"><span>XS</span><span>S</span><span>M</span><span>L</span><span>XL</span><span>XXL</span><span>XXXL</span></div></div>
+      </div>
+      <div class="garment"><span class="peg"></span>
+        <img class="photo" src="assets/merch-graphite-zipper.png" alt="Graphite Noir Zipper, front and back" loading="lazy" width="740" height="347">
+        <div class="tag"><h4>Graphite Noir Zipper</h4><div class="price">₹899</div><div class="sizes"><span>XS</span><span>S</span><span>M</span><span>L</span><span>XL</span><span>XXL</span><span>XXXL</span></div></div>
+      </div>
+      <div class="garment"><span class="peg"></span>
+        <img class="photo" src="assets/merch-scarlet-varsity.png" alt="Scarlet Heritage Varsity, front and back" loading="lazy" width="740" height="347">
+        <div class="tag"><h4>Scarlet Heritage Varsity</h4><div class="price">₹999</div><div class="sizes"><span>XS</span><span>S</span><span>M</span><span>L</span><span>XL</span><span>XXL</span><span>XXXL</span></div></div>
+      </div>
+    </div>
+
+    <div class="more catalogue">
+      <a class="cat-thumb" href="assets/merch-catalogue.png" target="_blank" rel="noopener"><img src="assets/merch-catalogue.png" alt="Official Winter Batch Apparel 2026 catalogue sheet" loading="lazy" width="740" height="1084"><span>Open the full catalogue</span></a>
+      <div>
+        <p><b>How ordering works:</b> pick your items and sizes on the form, choose your batch (2027 or 2028), pay, then upload the payment proof. Orders are final once submitted. Contact details for queries are on the form.</p>
+        <a class="btn" style="margin-top:var(--s4)" href="https://docs.google.com/forms/d/e/1FAIpQLScNAu0sH_qd2imx-ZXmEc6Q30o0mjWdse6buFQYXmoR5EeBwA/viewform" target="_blank" rel="noopener">Order on the form</a>
+      </div>
+    </div>
+    <p class="sample-note" style="margin-top:var(--s4)">Photos, items and prices from the official order form.</p>
+  </section>
+
+  <!-- CLUBS -->
+  <section id="clubs" class="wrap">
+    <div class="head">
+      <h2>Pick your pigeonholes</h2>
+      <p class="lede">Follow the clubs and committees you care about. Their posts land in your feed; the rest stay quiet.</p>
+    </div>
+    <div class="wall">
+      <div class="box t-clubs"><span class="tape">SAWC</span><h3>Student Affairs and Welfare Council</h3><p>Campus events and the student merch line.</p><button class="follow" aria-pressed="false">+ Follow</button></div>
+      <div class="box t-clubs"><span class="tape">Sports</span><h3>Sports Committee</h3><p>Leagues, trials, tournaments and team kit.</p><button class="follow" aria-pressed="false">+ Follow</button></div>
+      <div class="box t-clubs"><span class="tape">MADF</span><h3>Make A Difference Foundation</h3><p>Runs NEEDZ, the campus daily-needs shop.</p><button class="follow" aria-pressed="false">+ Follow</button></div>
+      <div class="box t-clubs"><span class="tape">E-Cell</span><h3>E-Cell</h3><p>Pitch nights, founder talks and startup challenges.</p><button class="follow" aria-pressed="false">+ Follow</button></div>
+    </div>
+  </section>
+
+  <!-- ASK THE LOOP (Wizard of Oz: answered by a person) -->
+  <section id="ask-loop" class="wrap">
+    <div class="ask-panel">
+      <div>
+        <span class="tape">Ask the Loop</span>
+        <h2 style="margin-top:var(--s3)">Can't find it? Drop a slip.</h2>
+        <p class="lede">Is Maggi back at NEEDZ? When is Nazm? Which hoodie runs large? Ask anything about campus and the Loop replies on WhatsApp or email, usually within <span data-reply-within>15 minutes</span> (<span data-reply-hours>9 AM to midnight</span>).</p>
+      </div>
+      <form class="ask-slip" id="ask" novalidate>
+        <label for="ask-topic">About</label>
+        <select id="ask-topic">
+          <option>NEEDZ</option><option>Passion 2026</option><option>Merch</option><option>Clubs and committees</option><option>Something else</option>
+        </select>
+        <label for="ask-q">Your question</label>
+        <textarea id="ask-q" rows="3" maxlength="400" placeholder="Is NEEDZ open tonight?"></textarea>
+        <label for="ask-contact">Reply to (WhatsApp number or email)</label>
+        <input id="ask-contact" type="text" inputmode="email" autocomplete="tel" placeholder="98xxxxxxxx or you@imt.edu">
+        <button class="btn" type="submit">Post the slip</button>
+        <p class="msg" aria-live="polite"></p>
+        <p class="fine">Your question and contact go only to the CampusLoop team, to answer you. Nothing is shown publicly.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- CTA: Concierge digest -->
+  <section id="join" class="wrap" style="padding-top:0">
+    <div class="slot-panel">
+      <div>
+        <h2>Get it on WhatsApp every evening.</h2>
+        <p>Pick what you care about and the Loop sends you one short, personal digest a day: Passion deadlines, NEEDZ timings, merch drops, your clubs.</p>
+      </div>
+      <div class="slot">
+        <span class="lbl-dark">The CampusLoop Digest</span>
+        <p class="digest-copy">Takes 30 seconds to sign up. Reply STOP anytime to leave.</p>
+        <a class="btn" href="concierge.html">Get my digest</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="disclaimer" role="note">
+    <span class="stamp" aria-hidden="true">Unofficial</span>
+    <p><b>CampusLoop is an unofficial app, made and run by students.</b> It is not an official app of IMT Ghaziabad and is not endorsed by the institute. Event details come from the organisers' public pages; NEEDZ stock levels shown are placeholders.</p>
+  </div>
+  <div class="foot">
+    <span>Made by students, for students at IMT Ghaziabad.</span>
+    <nav aria-label="Footer"><a href="#feed">Feed</a><a href="#events">Events</a><a href="#needz">NEEDZ</a><a href="#merch">Merch</a><a href="#clubs">Clubs</a></nav>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="loop.js"></script>
+<script>
+/* The one motion: scattered slips drop into their pigeonholes, then the SORTED stamp lands. */
+(function(){
+  const slips=[
+    ['events','Passion 2026','Threads of Transformation'],
+    ['needz','NEEDZ','Open 9:15 to 11:15 PM'],
+    ['merch','SAWC merch','Order form is open'],
+    ['clubs','MADF','Runs NEEDZ'],
+    ['events','Passion 2026','Morphé: prizes worth ₹30,000'],
+    ['merch','Official merch','Hoodies from ₹849'],
+    ['needz','NEEDZ','E Block, opposite I Block'],
+    ['events','Passion 2026','4 to 6 Dec, ₹3 lakh prizes']];
+  const rack=document.getElementById('rack');
+  const els=slips.map(([k,who,txt])=>{
+    const el=document.createElement('div');
+    el.className='slip t-'+k;
+    el.innerHTML='<small>'+who+'</small>'+txt;
+    rack.querySelector('.hole[data-k="'+k+'"]').appendChild(el);
+    return el;
+  });
+  const stamp=document.getElementById('sorted');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ease='cubic-bezier(.2,.8,.2,1)';
+  if(reduce||!Element.prototype.animate){
+    stamp.style.opacity=.85;
+    if(reduce) rack.animate&&rack.animate([{opacity:0},{opacity:1}],{duration:150});
+    return;
+  }
+  const pile=document.getElementById('pile').getBoundingClientRect();
+  els.forEach((el,i)=>{
+    const r=el.getBoundingClientRect();
+    const tx=pile.left+16+Math.random()*Math.max(0,pile.width-r.width-32)-r.left;
+    const ty=pile.top+8+Math.random()*Math.max(0,pile.height-r.height-16)-r.top;
+    const rot=(Math.random()*18-9).toFixed(1);
+    el.animate([{transform:'translate('+tx+'px,'+ty+'px) rotate('+rot+'deg)'},{transform:'none'}],
+      {duration:620,delay:450+i*70,easing:ease,fill:'backwards'});
+  });
+  const end=450+(els.length-1)*70+620;
+  stamp.animate([{opacity:0,transform:'rotate(-8deg) scale(1.6)'},{opacity:.85,transform:'rotate(-8deg) scale(1)'}],
+    {duration:300,delay:end,easing:ease,fill:'forwards'});
+})();
+
+/* Feed sorter */
+document.querySelectorAll('.sorter button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.sorter button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const f=b.dataset.f;
+  document.querySelectorAll('#ledger .entry').forEach(e=>{e.hidden=f!=='all'&&e.dataset.k!==f;});
+}));
+
+
+/* Passion tabs */
+document.querySelectorAll('.ptabs button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.ptabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  document.getElementById('p-cult').hidden=b.dataset.p!=='cult';
+  document.getElementById('p-mgmt').hidden=b.dataset.p!=='mgmt';
+}));
+
+/* Ticket stubs (demo: nothing is sent) */
+document.querySelectorAll('[data-reg]').forEach(b=>b.addEventListener('click',()=>{
+  const t=b.closest('.ticket,.pcard'); t.classList.add('torn'); t.querySelector('[data-undo]').focus();
+}));
+document.querySelectorAll('[data-undo]').forEach(b=>b.addEventListener('click',()=>{
+  const t=b.closest('.ticket,.pcard'); t.classList.remove('torn'); t.querySelector('[data-reg]').focus();
+}));
+
+/* Follow toggles */
+document.querySelectorAll('.follow').forEach(b=>b.addEventListener('click',()=>{
+  const on=b.getAttribute('aria-pressed')!=='true';
+  b.setAttribute('aria-pressed',on); b.textContent=on?'Following':'+ Follow';
+}));
+
+
+
+/* Offline support: register the service worker (only works over https or localhost) */
+if('serviceWorker' in navigator){ addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{})); }
+</script>
+</body>
+</html>

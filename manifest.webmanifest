@@ -1,0 +1,16 @@
+{
+  "name": "CampusLoop",
+  "short_name": "CampusLoop",
+  "description": "IMT Ghaziabad's club and committee updates, Passion events, NEEDZ and campus merch in one feed. Unofficial, made by students.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#E8EEF0",
+  "theme_color": "#E8EEF0",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

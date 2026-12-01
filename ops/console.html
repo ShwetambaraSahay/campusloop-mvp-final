@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Loop Operator Console</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<style>
+/* Operator console: the person behind the curtain uses this page.
+   It reads CSV exports in the browser only. Nothing is uploaded anywhere. */
+body{padding-bottom:var(--s8)}
+.bar-top{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);flex-wrap:wrap;padding:var(--s5) 0}
+.bar-top h1{font-size:var(--t-2xl)}
+.warn{background:var(--c-ink);color:var(--c-paper);border-radius:var(--r-slip);padding:var(--s3) var(--s4);font-size:var(--t-sm)}
+.tabs-op{display:flex;gap:var(--s2);flex-wrap:wrap;margin:var(--s5) 0}
+.tabs-op button{padding:10px 16px;border:2px solid var(--c-ink);border-radius:999px;background:var(--c-paper);font-weight:700;font-size:var(--t-sm);min-height:44px}
+.tabs-op button[aria-selected="true"]{background:var(--c-ink);color:var(--c-paper)}
+.panel{display:grid;gap:var(--s5)}
+.box{background:var(--c-paper);border:2px solid var(--c-ink);border-radius:var(--r-panel);padding:var(--s5);display:grid;gap:var(--s3)}
+.box h2{font-size:var(--t-xl)}
+.box p,.box li{font-size:var(--t-sm);color:var(--c-ink-2)}
+.drop{border:2px dashed var(--c-ink);border-radius:var(--r-slip);padding:var(--s4);display:flex;gap:var(--s3);align-items:center;flex-wrap:wrap}
+.drop input{font-size:var(--t-sm)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3)}
+.stats div{background:var(--c-paper);border:1.5px solid var(--c-ink);border-radius:var(--r-slip);padding:var(--s3) var(--s4)}
+.stats b{display:block;font-family:var(--f-display);font-weight:800;font-size:var(--t-2xl);font-variant-numeric:tabular-nums}
+.stats span{font-size:var(--t-xs);color:var(--c-ink-2)}
+.items label{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s2) 0;border-top:1px solid var(--c-line);font-size:var(--t-sm)}
+.items input{width:18px;height:18px;margin-top:2px;accent-color:var(--c-action);flex-shrink:0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)}
+.card{background:var(--c-paper);border:1.5px solid var(--c-ink);border-left:8px solid var(--c-needz);border-radius:var(--r-slip);padding:var(--s4);display:grid;gap:var(--s2);box-shadow:var(--lip)}
+.card.done{opacity:.55;border-left-color:var(--c-ink-2)}
+.card header{display:flex;justify-content:space-between;gap:var(--s2);flex-wrap:wrap;font-size:var(--t-sm)}
+.card header small{font-family:var(--f-mono);font-size:11px;color:var(--c-ink-2)}
+.card textarea{width:100%;min-height:150px;padding:10px;border:1.5px solid var(--c-line);border-radius:6px;font:inherit;font-size:14px;resize:vertical;background:#fff;color:var(--c-ink)}
+.acts{display:flex;gap:var(--s2);flex-wrap:wrap}
+.acts .btn{padding:9px 14px;font-size:var(--t-xs)}
+.pill{font-family:var(--f-mono);font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--c-ink)}
+.pill.late{background:var(--c-out);color:var(--c-paper);border-color:var(--c-out)}
+textarea.plain{width:100%;min-height:70px;padding:10px;border:1.5px solid var(--c-line);border-radius:6px;font:inherit;font-size:14px;background:#fff;color:var(--c-ink)}
+.empty{font-size:var(--t-sm);color:var(--c-ink-2);padding:var(--s4);border:1.5px dashed var(--c-line);border-radius:var(--r-slip)}
+@media (max-width:860px){ .cards{grid-template-columns:minmax(0,1fr)} .stats{grid-template-columns:repeat(2,minmax(0,1fr))} }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="bar-top">
+    <h1>Loop Operator Console</h1>
+    <a class="btn plain" href="../index.html">Open the app</a>
+  </div>
+  <p class="warn">Behind the curtain. This page reads your Google Form exports <b>in this browser only</b>: nothing is uploaded, and student details are never written into the website. Keep the exported CSVs off GitHub.</p>
+
+  <div class="tabs-op" role="tablist">
+    <button role="tab" aria-selected="true" data-t="digest">Concierge: today's digests</button>
+    <button role="tab" aria-selected="false" data-t="ask">Wizard of Oz: Ask inbox</button>
+    <button role="tab" aria-selected="false" data-t="log">Results log</button>
+  </div>
+
+  <!-- ============ CONCIERGE DIGESTS ============ -->
+  <section class="panel" id="t-digest">
+    <div class="box">
+      <h2>1. Load subscribers</h2>
+      <p>In the Digest sign-up Google Form: <b>Responses → the green Sheets icon → File → Download → CSV</b>. Then pick that file here.</p>
+      <div class="drop"><input type="file" id="subs-file" accept=".csv,text/csv"><span id="subs-info" class="fine">No file loaded.</span></div>
+      <label class="fine" for="stoplist">STOP list: numbers that replied STOP or DELETE (one per line). Saved in this browser.</label>
+      <textarea id="stoplist" class="plain" placeholder="98xxxxxxxx"></textarea>
+    </div>
+
+    <div class="box">
+      <h2>2. Pick today's updates</h2>
+      <p>Loaded from the same feed the app shows (<code>data/feed.csv</code> or your Google Sheet). Tick what goes out today, and add anything extra.</p>
+      <div class="items" id="items"><p class="empty">Loading the feed…</p></div>
+      <label class="fine" for="extra">Extra line for everyone today (optional)</label>
+      <textarea id="extra" class="plain" placeholder="e.g. Passion pro-show passes go on sale at 6 PM in the atrium."></textarea>
+      <div class="acts"><button class="btn" id="build">Write today's digests</button></div>
+    </div>
+
+    <div class="stats" id="d-stats"></div>
+    <div class="cards" id="cards"><p class="empty">Load subscribers and press "Write today's digests". Each card opens WhatsApp with the message ready; you press send.</p></div>
+  </section>
+
+  <!-- ============ ASK INBOX ============ -->
+  <section class="panel" id="t-ask" hidden>
+    <div class="box">
+      <h2>Load questions</h2>
+      <p>In the Ask the Loop Google Form: <b>Responses → Sheets → File → Download → CSV</b>, then pick the file. Students were told replies come within <b data-reply-within>15 minutes</b>; cards turn red after that.</p>
+      <div class="drop"><input type="file" id="ask-file" accept=".csv,text/csv"><span id="ask-info" class="fine">No file loaded.</span></div>
+    </div>
+    <div class="stats" id="a-stats"></div>
+    <div class="cards" id="ask-cards"><p class="empty">No questions loaded yet.</p></div>
+  </section>
+
+  <!-- ============ LOG ============ -->
+  <section class="panel" id="t-log" hidden>
+    <div class="box">
+      <h2>What to record each day</h2>
+      <p>These numbers answer "do students want this?" Copy them into your tracking sheet at the end of each evening (ops/PLAYBOOK.md has the full list and targets).</p>
+      <div class="stats" id="l-stats"></div>
+      <div class="acts"><button class="btn plain" id="export">Download today's log (CSV)</button><button class="btn plain" id="clear">Clear this browser's saved marks</button></div>
+    </div>
+  </section>
+</main>
+
+<script src="../config.js"></script>
+<script src="../loop.js"></script>
+<script>
+(function(){
+  const CFG = window.CL_CONFIG || {}, { parseCsv, loadCsv, esc, normPhone } = window.CL;
+  const today = new Date().toISOString().slice(0,10);
+  const store = { // localStorage wrapped so a blocked/private browser still works
+    get(k, d){ try{ return JSON.parse(localStorage.getItem(k)) ?? d }catch(e){ return d } },
+    set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)) }catch(e){} }
+  };
+  const sent = store.get('cl-sent-'+today, {}), answered = store.get('cl-answered', {});
+  let subs = [], items = [], asks = [];
+
+  // tabs
+  document.querySelectorAll('.tabs-op button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.tabs-op button').forEach(x => x.setAttribute('aria-selected', x === b));
+    ['digest','ask','log'].forEach(t => document.getElementById('t-'+t).hidden = t !== b.dataset.t);
+    if (b.dataset.t === 'log') renderLog();
+  });
+
+  // find a column by keywords, because Google Form headers are the question text
+  const col = (row, ...keys) => {
+    const k = Object.keys(row).find(h => keys.some(w => h.includes(w)));
+    return k ? row[k] : '';
+  };
+  const readFile = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsText(f); });
+
+  /* ---------- STOP list ---------- */
+  const stopEl = document.getElementById('stoplist');
+  stopEl.value = store.get('cl-stop', '');
+  stopEl.oninput = () => store.set('cl-stop', stopEl.value);
+  const stopped = () => new Set(stopEl.value.split(/\n/).map(normPhone).filter(Boolean));
+
+  /* ---------- subscribers ---------- */
+  document.getElementById('subs-file').onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    const rows = parseCsv(await readFile(f));
+    subs = rows.map(r => ({
+      name: col(r,'name').split(' ')[0] || 'there',
+      phone: normPhone(col(r,'whatsapp','phone','number')),
+      interests: col(r,'interest'),
+      freq: col(r,'often','frequency'),
+      batch: col(r,'batch'),
+      // only message people who said Yes; if the form has no consent column, nobody is messaged
+      consent: /^\s*yes/i.test(col(r,'consent','agree'))
+    })).filter(s => s.phone && s.consent);
+    // keep the latest sign-up per number
+    subs = [...new Map(subs.map(s => [s.phone, s])).values()];
+    document.getElementById('subs-info').textContent = `${subs.length} subscribers with a valid number and consent (from ${rows.length} rows).`;
+  };
+
+  /* ---------- today's items from the live feed ---------- */
+  const INTEREST_TO_CAT = { 'passion culturals':'events', 'management competitions':'events', 'sports':'events', 'needz restocks':'needz', 'merch drops':'merch', 'club news':'clubs' };
+  const CAT_LABEL = { events:'Passion and events', needz:'NEEDZ', merch:'Merch', clubs:'Clubs' };
+  const feedUrl = u => /^https?:/.test(u) ? u : '../' + u;
+  (async () => {
+    const box = document.getElementById('items');
+    try {
+      items = (await loadCsv(feedUrl(CFG.feedCsv))).filter(r => r.title);
+      box.innerHTML = items.map((r,i) => `<label><input type="checkbox" data-i="${i}" checked><span><b>${esc(CAT_LABEL[r.category]||r.category)}:</b> ${esc(r.title)}. ${esc(r.body)}</span></label>`).join('') || '<p class="empty">The feed is empty.</p>';
+    } catch (e) { box.innerHTML = '<p class="empty">Could not load the feed. Open this page through the site (or a local server), not as a file.</p>'; }
+  })();
+
+  /* ---------- write digests ---------- */
+  const weekday = new Date().toLocaleDateString('en-IN', { weekday: 'long' });
+  function digestFor(s, picked, extra) {
+    const wants = new Set(s.interests.toLowerCase().split(',').map(x => INTEREST_TO_CAT[x.trim()]).filter(Boolean));
+    const mine = picked.filter(r => wants.has(r.category));
+    if (!mine.length && !extra) return '';
+    const lines = mine.map(r => `*${CAT_LABEL[r.category]}:* ${r.title}. ${r.body}${r.link ? ' ' + r.link : ''}`);
+    if (extra) lines.push(extra);
+    return `Hi ${s.name} 👋 here's your Loop for ${weekday}:\n\n${lines.join('\n\n')}\n\nReply with any question. Reply STOP to unsubscribe.`;
+  }
+  document.getElementById('build').onclick = () => {
+    const picked = [...document.querySelectorAll('#items input:checked')].map(i => items[i.dataset.i]);
+    const extra = document.getElementById('extra').value.trim();
+    const stop = stopped(), wrap = document.getElementById('cards');
+    const list = subs.filter(s => !stop.has(s.phone)).map(s => ({ s, text: digestFor(s, picked, extra) })).filter(x => x.text);
+    if (!subs.length) { wrap.innerHTML = '<p class="empty">Load the subscribers CSV first.</p>'; return; }
+    wrap.innerHTML = list.map(({s,text}) => `
+      <article class="card ${sent[s.phone] ? 'done' : ''}" data-p="${esc(s.phone)}">
+        <header><b>${esc(s.name)}</b><small>${esc(s.phone)} · ${esc(s.freq || 'Every evening')}</small></header>
+        <textarea aria-label="Digest for ${esc(s.name)}">${esc(text)}</textarea>
+        <div class="acts">
+          <a class="btn" data-wa target="_blank" rel="noopener">Open in WhatsApp</a>
+          <button class="btn plain" data-copy>Copy</button>
+          <button class="btn plain" data-sent>${sent[s.phone] ? 'Sent ✓' : 'Mark sent'}</button>
+        </div>
+      </article>`).join('') || '<p class="empty">Nobody matched today\'s updates. Tick more items or add an extra line.</p>';
+    wrap.querySelectorAll('.card').forEach(card => {
+      const p = card.dataset.p, ta = card.querySelector('textarea'), wa = card.querySelector('[data-wa]');
+      const setLink = () => wa.href = 'https://wa.me/' + p.replace('+','') + '?text=' + encodeURIComponent(ta.value);
+      setLink(); ta.oninput = setLink;
+      wa.addEventListener('click', () => mark(card, p, true));
+      card.querySelector('[data-copy]').onclick = async e => { try { await navigator.clipboard.writeText(ta.value); e.target.textContent = 'Copied'; } catch(_) { ta.select(); } };
+      card.querySelector('[data-sent]').onclick = () => mark(card, p, !sent[p]);
+    });
+    dStats(list.length);
+  };
+  function mark(card, p, on) {
+    if (on) sent[p] = new Date().toISOString(); else delete sent[p];
+    store.set('cl-sent-'+today, sent);
+    card.classList.toggle('done', !!on);
+    card.querySelector('[data-sent]').textContent = on ? 'Sent ✓' : 'Mark sent';
+    dStats();
+  }
+  let lastDue = 0;
+  function dStats(due) {
+    if (due != null) lastDue = due;
+    document.getElementById('d-stats').innerHTML =
+      `<div><b>${subs.length}</b><span>subscribers</span></div><div><b>${lastDue}</b><span>digests to send today</span></div>` +
+      `<div><b>${Object.keys(sent).length}</b><span>sent today</span></div><div><b>${stopped().size}</b><span>on the STOP list</span></div>`;
+  }
+
+  /* ---------- Ask inbox (Wizard of Oz) ---------- */
+  const SLA = parseInt(CFG.replyWithin, 10) || 15;
+  document.getElementById('ask-file').onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    asks = parseCsv(await readFile(f)).map((r,i) => ({
+      id: col(r,'timestamp') + '|' + i,
+      at: col(r,'timestamp'), q: col(r,'question'), topic: col(r,'about','topic'), contact: col(r,'reply','contact','whatsapp','email')
+    })).filter(a => a.q);
+    document.getElementById('ask-info').textContent = `${asks.length} questions loaded.`;
+    renderAsks();
+  };
+  const ageMin = at => { const t = Date.parse(at.replace(/(\d+)\/(\d+)\/(\d+)/, (m,a,b,c) => `${c}-${String(b).padStart(2,'0')}-${String(a).padStart(2,'0')}`)); return isNaN(t) ? null : Math.round((Date.now() - t) / 60000); };
+  function renderAsks() {
+    const wrap = document.getElementById('ask-cards');
+    const open = asks.filter(a => !answered[a.id]).length;
+    wrap.innerHTML = asks.slice().reverse().map(a => {
+      const phone = normPhone(a.contact), age = ageMin(a.at), late = age != null && age > SLA && !answered[a.id];
+      const reply = `Hi! This is the CampusLoop team 👋 You asked: "${a.q}"\n\n`;
+      return `<article class="card ${answered[a.id] ? 'done' : ''}" data-id="${esc(a.id)}">
+        <header><b>${esc(a.topic || 'Question')}</b><span><span class="pill ${late ? 'late' : ''}">${age == null ? esc(a.at) : age + ' min ago'}</span></span></header>
+        <p style="font-size:var(--t-md);color:var(--c-ink)">${esc(a.q)}</p>
+        <small class="fine">Reply to: ${esc(a.contact)}</small>
+        <textarea aria-label="Reply">${esc(reply)}</textarea>
+        <div class="acts">
+          ${phone ? `<a class="btn" data-wa data-to="${esc(phone)}" target="_blank" rel="noopener">Reply on WhatsApp</a>` : `<a class="btn" data-mail data-to="${esc(a.contact)}">Reply by email</a>`}
+          <button class="btn plain" data-done>${answered[a.id] ? 'Answered ✓' : 'Mark answered'}</button>
+        </div></article>`;
+    }).join('') || '<p class="empty">No questions in this file.</p>';
+    wrap.querySelectorAll('.card').forEach(card => {
+      const id = card.dataset.id, ta = card.querySelector('textarea'), a = card.querySelector('[data-wa],[data-mail]');
+      const setLink = () => a.href = a.hasAttribute('data-wa')
+        ? 'https://wa.me/' + a.dataset.to.replace('+','') + '?text=' + encodeURIComponent(ta.value)
+        : 'mailto:' + a.dataset.to + '?subject=' + encodeURIComponent('Your CampusLoop question') + '&body=' + encodeURIComponent(ta.value);
+      setLink(); ta.oninput = setLink;
+      card.querySelector('[data-done]').onclick = () => {
+        if (answered[id]) delete answered[id]; else answered[id] = new Date().toISOString();
+        store.set('cl-answered', answered); renderAsks();
+      };
+    });
+    document.getElementById('a-stats').innerHTML =
+      `<div><b>${asks.length}</b><span>questions</span></div><div><b>${open}</b><span>waiting for a reply</span></div>` +
+      `<div><b>${asks.filter(a => { const g = ageMin(a.at); return !answered[a.id] && g != null && g > SLA }).length}</b><span>past ${SLA} min</span></div>` +
+      `<div><b>${asks.length - open}</b><span>answered</span></div>`;
+  }
+
+  /* ---------- log ---------- */
+  function renderLog() {
+    document.getElementById('l-stats').innerHTML =
+      `<div><b>${subs.length}</b><span>digest subscribers</span></div><div><b>${Object.keys(sent).length}</b><span>digests sent today</span></div>` +
+      `<div><b>${asks.length}</b><span>questions received</span></div><div><b>${Object.keys(answered).length}</b><span>questions answered</span></div>`;
+  }
+  document.getElementById('export').onclick = () => {
+    const csv = 'date,subscribers,digests_sent,questions,answered,stop_list\n' +
+      [today, subs.length, Object.keys(sent).length, asks.length, Object.keys(answered).length, stopped().size].join(',') + '\n';
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+    a.download = 'campusloop-log-' + today + '.csv'; a.click();
+  };
+  document.getElementById('clear').onclick = () => {
+    try { Object.keys(localStorage).filter(k => k.startsWith('cl-')).forEach(k => localStorage.removeItem(k)); } catch(e) {}
+    location.reload();
+  };
+  dStats(0);
+})();
+</script>
+</body>
+</html>
