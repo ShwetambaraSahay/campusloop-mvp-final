@@ -1,7 +1,7 @@
 /* =====================================================================
    CampusLoop settings. This is the ONLY file you edit to connect the
-   Wizard of Oz and Concierge parts to your own Google Sheet and Forms.
-   Step-by-step setup: ops/PLAYBOOK.md
+   MVP to your Google Sheet and data.
+   Step-by-step setup: backend/SETUP.md
    ===================================================================== */
 window.CL_CONFIG = {
 
@@ -12,25 +12,15 @@ window.CL_CONFIG = {
   feedCsv:  "data/feed.csv",
   needzCsv: "data/needz.csv",
 
-  /* ---- Google Forms that receive submissions ----------------------------
-     Leave formId empty until the form exists; the page then shows
-     "opening soon" instead of pretending it worked.
-     formId  = the long id in the form's share link (.../forms/d/e/<formId>/viewform)
-     entries = the entry.NNNN numbers from the form's "Get pre-filled link". */
+  /* ---- Google Sheet logger (backend/Code.gs) ----------------------------
+     Paste the Web app URL from Apps Script → Deploy (it ends in /exec).
+     Every login, return visit and Ask the Loop question is then written to
+     your Google Sheet automatically. Until it's set, students can still log
+     in and use the app, but nothing is recorded and Ask says "opening soon".
+     Setup guide: backend/SETUP.md */
+  backendUrl: "https://script.google.com/macros/s/AKfycbx7a0G237_6y2N-Bc13ghgq3Ymcuh3hIvX_F3_LhLPw8mZGtqv0OjxjrBiGs-aM1GSA/exec",
 
-  // "Ask the Loop" questions (answered by a human on WhatsApp/email)
-  askForm: {
-    formId: "",
-    entries: { question: "", contact: "", topic: "" }
-  },
-
-  // Concierge: WhatsApp digest sign-ups (concierge.html)
-  conciergeForm: {
-    formId: "",
-    entries: { name: "", whatsapp: "", batch: "", residence: "", interests: "", frequency: "", consent: "" }
-  },
-
-  // Shown to students on the Ask and Concierge pages
+  // Shown to students next to Ask the Loop
   replyHours: "9 AM to midnight",
   replyWithin: "15 minutes",
 

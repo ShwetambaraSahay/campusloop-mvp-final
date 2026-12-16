@@ -3,8 +3,9 @@
 
    Wizard of Oz: the page looks like a live app, but its content comes
    from plain CSV files (or a Google Sheet) that a person updates by hand.
-   Concierge: sign-ups and questions go to Google Forms that a person reads
-   and answers on WhatsApp.
+   Concierge: "Ask the Loop" questions are answered personally by a person.
+   Login: students log in with name, email and roll number; every login and
+   visit is written to the team's Google Sheet (backend/Code.gs).
 
    Settings live in config.js (window.CL_CONFIG).
    ===================================================================== */
@@ -59,24 +60,68 @@
     return parseCsv(await res.text());
   }
 
-  /* ---------- Google Forms ----------
-     Google Forms accept a plain POST to .../formResponse. With mode
-     "no-cors" the browser cannot read Google's reply, so we treat
-     "the request left without a network error" as success. */
-  function formReady(form) {
-    return !!(form && form.formId && Object.values(form.entries || {}).every(Boolean));
+  /* ---------- Backend (Google Apps Script) ----------
+     Sent as text/plain so the browser makes a "simple" request: no extra
+     permission check, which Apps Script can't answer. The script replies
+     with JSON like {ok:true} or {ok:false, error:"..."}. */
+  async function postBackend(payload, timeoutMs) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs || 15000);
+    try {
+      const res = await fetch(CFG.backendUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload),
+        redirect: 'follow',
+        keepalive: true,      // lets a visit finish sending even if the page closes
+        signal: ctrl.signal
+      });
+      return await res.json();
+    } finally { clearTimeout(timer); }
   }
-  async function sendToForm(form, values) {
-    const body = new FormData();
-    for (const [key, val] of Object.entries(values)) {
-      const entry = form.entries[key];
-      if (!entry) continue;
-      const id = String(entry).startsWith('entry.') ? entry : 'entry.' + entry;
-      [].concat(val).forEach(v => body.append(id, v));
-    }
-    await fetch('https://docs.google.com/forms/d/e/' + form.formId + '/formResponse', {
-      method: 'POST', mode: 'no-cors', body
-    });
+
+  /* ---------- Who is logged in ----------
+     The login is remembered in this browser (localStorage), so a student
+     logs in once and goes straight to the app next time. This is a sign-in
+     for measuring use, not a security wall: anyone can type any name. */
+  const store = {
+    get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
+    del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  };
+  const USER_KEY = 'cl-user', QUEUE_KEY = 'cl-pending';
+  const currentUser = () => store.get(USER_KEY);
+  const device = () => (/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'Phone' : 'Computer') +
+    (window.matchMedia && matchMedia('(display-mode: standalone)').matches ? ' (installed app)' : '');
+
+  // Rows that couldn't be sent (no signal) wait here and go out on the next page load.
+  function queue(payload) { const q = store.get(QUEUE_KEY) || []; q.push(payload); store.set(QUEUE_KEY, q.slice(-50)); }
+  async function flushQueue() {
+    if (!CFG.backendUrl) return;
+    const q = store.get(QUEUE_KEY) || []; if (!q.length) return;
+    store.del(QUEUE_KEY);
+    for (const p of q) { try { const r = await postBackend(p, 10000); if (!r || !r.ok) throw 0; } catch (e) { queue(p); } }
+  }
+
+  // Send one log row; never blocks the student if the Sheet is unreachable.
+  async function logEvent(action, user) {
+    const payload = { action, name: user.name, email: user.email, roll: user.roll, device: device(), page: location.pathname };
+    if (!CFG.backendUrl) return false;
+    try { const r = await postBackend(payload, 6000); if (!r || !r.ok) throw 0; return true; }
+    catch (e) { queue(payload); return false; }
+  }
+
+  // On the app page: log one "visit" per browser session (not on every scroll or refresh).
+  function logVisit() {
+    const user = currentUser(); if (!user) return;
+    try { if (sessionStorage.getItem('cl-visit-logged')) return; sessionStorage.setItem('cl-visit-logged', '1'); } catch (e) {}
+    logEvent('visit', user);
+  }
+
+  function logout() {
+    store.del(USER_KEY);
+    try { sessionStorage.removeItem('cl-visit-logged'); } catch (e) {}
+    location.href = 'index.html';
   }
 
   /* ---------- Home feed (Wizard of Oz) ---------- */
@@ -132,8 +177,10 @@
     } catch (e) { /* keep the built-in rows */ }
   }
 
-  /* ---------- Form wiring ---------- */
-  function wire(formEl, cfgKey, collect, okText) {
+  /* ---------- Form wiring ----------
+     collect() validates the form and returns {values} or {error}.
+     okText(result) builds the success message from the backend's reply. */
+  function wire(formEl, action, collect, okText) {
     if (!formEl) return;
     const msg = formEl.querySelector('.msg');
     formEl.addEventListener('submit', async e => {
@@ -141,21 +188,22 @@
       const { values, error } = collect();
       msg.className = 'msg';
       if (error) { msg.classList.add('err'); msg.textContent = error; return; }
-      const cfgForm = CFG[cfgKey]; // read at send time, so config changes always apply
-      if (!formReady(cfgForm)) {
+      if (!CFG.backendUrl) {   // honest about it until the backend is connected
         msg.classList.add('err');
         msg.textContent = 'This is opening soon. Nothing was sent yet, so please try again in a few days.';
         return;
       }
       const btn = formEl.querySelector('[type=submit]');
-      btn.disabled = true; msg.textContent = 'Posting…';
+      btn.disabled = true; msg.textContent = 'Sending…';
       try {
-        await sendToForm(cfgForm, values);
-        msg.classList.add('ok'); msg.textContent = okText;
+        const result = await postBackend(Object.assign({ action }, values));
+        if (!result || !result.ok) throw new Error((result && result.error) || 'failed');
+        msg.classList.add('ok'); msg.textContent = okText(result, values);
         formEl.reset();
       } catch (err) {
         msg.classList.add('err');
-        msg.textContent = 'Could not post it. Check your connection and try again.';
+        msg.textContent = err.message && err.message !== 'failed' && !/fetch|network|json/i.test(err.message)
+          ? err.message : 'Could not send it. Check your connection and try again.';
       } finally { btn.disabled = false; }
     });
   }
@@ -169,30 +217,34 @@
   const val = id => (document.getElementById(id) || {}).value || '';
 
   function wireForms() {
-    // Ask the Loop (home page)
-    wire(document.getElementById('ask'), 'askForm', () => {
+    // Ask the Loop (home page): saved to the "Questions" tab, answered by a person
+    wire(document.getElementById('ask'), 'ask', () => {
       const question = val('ask-q').trim(), contactRaw = val('ask-contact').trim(), topic = val('ask-topic');
       if (question.length < 5) return { error: 'Write your question in a few words first.' };
       const contact = normPhone(contactRaw) || (isEmail(contactRaw) ? contactRaw : '');
       if (!contact) return { error: 'Add a 10-digit WhatsApp number or an email so the Loop can reply.' };
-      return { values: { question, contact, topic } };
-    }, `Slip posted. The Loop replies on WhatsApp or email, usually within ${CFG.replyWithin || '15 minutes'} (${CFG.replyHours || '9 AM to midnight'}).`);
+      const u = currentUser() || {};
+      return { values: { question, contact, topic, name: u.name || '', email: u.email || '', roll: u.roll || '' } };
+    }, () => `Slip posted. The Loop replies on WhatsApp or email, usually within ${CFG.replyWithin || '15 minutes'} (${CFG.replyHours || '9 AM to midnight'}).`);
 
-    // Concierge sign-up (concierge.html)
-    wire(document.getElementById('digest'), 'conciergeForm', () => {
-      const name = val('d-name').trim(), whatsapp = normPhone(val('d-phone'));
-      const interests = [...document.querySelectorAll('input[name=interest]:checked')].map(i => i.value);
-      const consent = document.getElementById('d-consent');
-      if (name.length < 2) return { error: 'Add your name so the digest can greet you.' };
-      if (!whatsapp) return { error: 'Add a 10-digit Indian WhatsApp number.' };
-      if (!interests.length) return { error: 'Pick at least one thing you want in your digest.' };
-      if (!consent || !consent.checked) return { error: 'Tick the consent box so we can message you on WhatsApp.' };
-      return { values: {
-        name, whatsapp, interests: interests.join(', '),
-        batch: val('d-batch'), residence: val('d-res'), frequency: val('d-freq'),
-        consent: 'Yes'
-      } };
-    }, "You're on the list. Your first digest arrives on WhatsApp this evening. Reply STOP anytime to leave.");
+    // Login (index.html): saved to the "Logins" tab, then on to the app
+    const loginForm = document.getElementById('login');
+    if (loginForm) loginForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const msg = loginForm.querySelector('.msg'), btn = loginForm.querySelector('[type=submit]');
+      const user = { name: val('l-name').trim().replace(/\s+/g, ' '), email: val('l-email').trim().toLowerCase(), roll: val('l-roll').trim().toUpperCase() };
+      msg.className = 'msg';
+      let error = '';
+      if (user.name.length < 2) error = 'Add your full name.';
+      else if (!isEmail(user.email)) error = 'Check your email address.';
+      else if (!/^[A-Z0-9\-\/]{3,20}$/.test(user.roll)) error = 'Check your roll number: letters, numbers, - or / only.';
+      if (error) { msg.classList.add('err'); msg.textContent = error; return; }
+      btn.disabled = true; msg.textContent = 'Logging you in…';
+      store.set(USER_KEY, user);
+      try { sessionStorage.setItem('cl-visit-logged', '1'); } catch (err) {} // this login counts as today's visit
+      await logEvent('login', user);
+      location.href = 'app.html';
+    });
   }
 
   // Fill the reply-time text wherever the page asks for it
@@ -201,10 +253,21 @@
     document.querySelectorAll('[data-reply-hours]').forEach(el => el.textContent = CFG.replyHours || '9 AM to midnight');
   }
 
+  // Show who is logged in, and wire every "Log out" link
+  function showUser() {
+    const user = currentUser();
+    document.querySelectorAll('[data-user-name]').forEach(el => el.textContent = user ? user.name.split(' ')[0] : '');
+    document.querySelectorAll('[data-logout]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); logout(); }));
+    const back = document.getElementById('welcome-back');
+    if (back && user) back.hidden = false;
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
-    fillCopy(); wireForms(); renderFeed(); renderNeedz();
+    fillCopy(); wireForms(); showUser(); renderFeed(); renderNeedz();
+    if (document.body.dataset.page === 'app') logVisit();
+    flushQueue();
   });
 
   // Exposed for the operator console (ops/console.html)
-  window.CL = { parseCsv, loadCsv, esc, safeUrl, normPhone };
+  window.CL = { parseCsv, loadCsv, esc, safeUrl, normPhone, currentUser, logout };
 })();

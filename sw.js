@@ -1,10 +1,10 @@
 /* CampusLoop service worker: keeps the page and its images available offline.
    Bump VERSION whenever index.html or assets change, so phones pick up the update. */
-const VERSION = 'campusloop-v5';
+const VERSION = 'campusloop-v6';
 const PRECACHE = [
   "./",
   "index.html",
-  "concierge.html",
+  "app.html",
   "styles.css",
   "config.js",
   "loop.js",
@@ -60,6 +60,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
+  if (new URL(req.url).hostname.endsWith('script.google.com')) return; // logger calls go straight to Google
   // Pages: try the network first so updates show up, fall back to the saved copy offline.
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then(res => {

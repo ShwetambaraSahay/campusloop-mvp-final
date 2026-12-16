@@ -1,0 +1,22 @@
+.DS_Store
+*.log
+.hallmark/
+
+# Student data exported from Google Forms: never commit
+*responses*.csv
+ops/exports/
+campusloop-log-*.csv
+
+# Local editor/preview settings
+.claude/
+
+# Sign-up exports from the admin dashboard (personal data): never commit
+campusloop-signups-*.csv
+
+# Downloaded from the CampusLoop Google Sheet (student details): never commit
+*logins*.csv
+*visits*.csv
+*questions*.csv
+*Logins*.csv
+*Visits*.csv
+*Questions*.csv
